@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Registration | Radista Kristiana Manalu</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            blush: '#F9A8B0',
+            dusty: '#E27F89',
+            raspberry: '#E85C7A',
+            plum: '#9F2D4D',
+            plumdark: '#7C2039',
+            petal: '#FFF5F6',
+            mist: '#FDE8EB'
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-petal text-gray-800">
+
+  <div class="sticky top-0 z-50 shadow">
+
+    <header class="bg-plum px-4 py-4 text-white md:py-5">
+      <div class="mx-auto flex max-w-6xl items-center justify-between gap-3">
+        <h1 class="flex-1 text-left text-lg font-bold sm:text-2xl md:text-center md:text-4xl">WELCOME TO MY WEBSITE</h1>
+        <button id="menu-btn" type="button"
+                class="rounded border-2 border-white px-3 py-1 font-semibold text-white md:hidden"
+                aria-controls="menu" aria-expanded="false">
+          Menu
+        </button>
+      </div>
+    </header>
+
+    <div class="flex h-2" aria-hidden="true"><div class="flex-1 bg-blush"></div><div class="flex-1 bg-dusty"></div><div class="flex-1 bg-raspberry"></div></div>
+
+    <nav class="bg-petal" aria-label="Main navigation">
+      <div id="menu" class="hidden flex-col items-center gap-2 p-4 md:flex md:flex-row md:flex-wrap md:justify-center md:gap-x-2 md:py-3">
+        <a href="index.html" class="hover:text-raspberry">Beranda</a> <span class="hidden md:inline">|</span>
+        <a href="AboutMe.html" class="hover:text-raspberry">AboutMe</a> <span class="hidden md:inline">|</span>
+        <a href="portfolio.html" class="hover:text-raspberry">Portfolio</a> <span class="hidden md:inline">|</span>
+        <a href="grade.html" class="hover:text-raspberry">Grade System</a> <span class="hidden md:inline">|</span>
+        <a href="registration.html" class="font-bold text-plum" aria-current="page">Registration</a>
+      </div>
+    </nav>
+
+  </div>
+
+  <main class="mx-auto max-w-6xl px-4 py-10">
+    <h2 class="text-3xl font-bold">Registration Form</h2>
+    <p class="mt-2">Gunakan data fiktif saat mencoba form ini. Jangan memasukkan password asli.</p>
+
+    <form id="registration-form" novalidate class="mt-6 max-w-xl space-y-4 rounded-lg bg-white p-5 shadow">
+      <div>
+        <label for="firstName" class="font-semibold">First Name</label>
+        <input id="firstName" name="firstName" type="text" placeholder="Nama depan" autocomplete="off" aria-describedby="err-firstName" class="mt-1 w-full rounded border border-gray-400 px-3 py-2 focus:border-raspberry focus:outline-none focus:ring-2 focus:ring-blush">
+        <p id="err-firstName" class="mt-1 hidden text-sm font-semibold text-red-700"></p>
+      </div>
+      <div>
+        <label for="lastName" class="font-semibold">Last Name</label>
+        <input id="lastName" name="lastName" type="text" placeholder="Nama belakang" autocomplete="off" aria-describedby="err-lastName" class="mt-1 w-full rounded border border-gray-400 px-3 py-2 focus:border-raspberry focus:outline-none focus:ring-2 focus:ring-blush">
+        <p id="err-lastName" class="mt-1 hidden text-sm font-semibold text-red-700"></p>
+      </div>
+      <div>
+        <label for="nim" class="font-semibold">NIM</label>
+        <input id="nim" name="nim" type="text" placeholder="Maksimal 7 digit angka" inputmode="numeric" autocomplete="off" aria-describedby="err-nim" class="mt-1 w-full rounded border border-gray-400 px-3 py-2 focus:border-raspberry focus:outline-none focus:ring-2 focus:ring-blush">
+        <p id="err-nim" class="mt-1 hidden text-sm font-semibold text-red-700"></p>
+      </div>
+      <div>
+        <label for="phone" class="font-semibold">Phone Number</label>
+        <input id="phone" name="phone" type="tel" placeholder="Maksimal 15 digit angka" inputmode="numeric" autocomplete="off" aria-describedby="err-phone" class="mt-1 w-full rounded border border-gray-400 px-3 py-2 focus:border-raspberry focus:outline-none focus:ring-2 focus:ring-blush">
+        <p id="err-phone" class="mt-1 hidden text-sm font-semibold text-red-700"></p>
+      </div>
+      <div>
+        <label for="email" class="font-semibold">Email</label>
+        <input id="email" name="email" type="email" placeholder="nama@unai.edu" autocomplete="off" aria-describedby="err-email" class="mt-1 w-full rounded border border-gray-400 px-3 py-2 focus:border-raspberry focus:outline-none focus:ring-2 focus:ring-blush">
+        <p id="err-email" class="mt-1 hidden text-sm font-semibold text-red-700"></p>
+      </div>
+      <div>
+        <label for="password" class="font-semibold">Password</label>
+        <input id="password" name="password" type="password" placeholder="8-16 karakter" autocomplete="new-password" aria-describedby="err-password" class="mt-1 w-full rounded border border-gray-400 px-3 py-2 focus:border-raspberry focus:outline-none focus:ring-2 focus:ring-blush">
+        <p id="err-password" class="mt-1 hidden text-sm font-semibold text-red-700"></p>
+      </div>
+      <p class="text-sm text-gray-600">Password: 8-16 karakter, ada huruf besar, huruf kecil, dan angka, tanpa simbol atau spasi.</p>
+      <button type="submit" class="rounded-lg bg-plum px-5 py-2 font-semibold text-white hover:bg-plumdark focus:outline-none focus:ring-2 focus:ring-blush">Submit</button>
+    </form>
+  </main>
+
+  <footer class="bg-plum p-4 text-center text-white">
+    <p>&copy; 2026 Radista Kristiana Manalu</p>
+  </footer>
+
+  <script>
+    const menuButton = document.getElementById("menu-btn");
+    const menu = document.getElementById("menu");
+
+    if (menuButton && menu) {
+      menuButton.addEventListener("click", function () {
+        const isHidden = menu.classList.toggle("hidden");
+        menu.classList.toggle("flex", !isHidden);   // <-- baris perbaikan: bikin menu tersusun ke bawah di HP
+        menuButton.setAttribute("aria-expanded", String(!isHidden));
+      });
+    }
+  </script>
+
+  <script>
+    const form = document.getElementById("registration-form");
+
+    const firstName = document.getElementById("firstName");
+    const lastName = document.getElementById("lastName");
+    const nim = document.getElementById("nim");
+    const phone = document.getElementById("phone");
+    const email = document.getElementById("email");
+    const password = document.getElementById("password");
+
+    function showError(input, errorId, text) {
+      const errorBox = document.getElementById(errorId);
+      errorBox.textContent = text;
+      errorBox.classList.remove("hidden");
+      input.classList.add("border-red-500");
+    }
+
+    function clearError(input, errorId) {
+      const errorBox = document.getElementById(errorId);
+      errorBox.textContent = "";
+      errorBox.classList.add("hidden");
+      input.classList.remove("border-red-500");
+    }
+
+    function onlyDigits(text) {
+      for (let i = 0; i < text.length; i++) {
+        if (text[i] < "0" || text[i] > "9") {
+          return false;
+        }
+      }
+      return true;
+    }
+
+    function checkName(input, errorId, label) {
+      const value = input.value.trim();
+
+      if (value === "") {
+        showError(input, errorId, label + " is required.");
+        return false;
+      }
+      if (value.length > 40) {
+        showError(input, errorId, label + " must be at most 40 characters.");
+        return false;
+      }
+      clearError(input, errorId);
+      return true;
+    }
+
+    function checkNumber(input, errorId, label, maxLength) {
+      const value = input.value.trim();
+
+      if (value === "") {
+        showError(input, errorId, label + " is required.");
+        return false;
+      }
+      if (!onlyDigits(value)) {
+        showError(input, errorId, label + " must contain digits only.");
+        return false;
+      }
+      if (value.length > maxLength) {
+        showError(input, errorId, label + " must be at most " + maxLength + " digits.");
+        return false;
+      }
+      clearError(input, errorId);
+      return true;
+    }
+
+    function checkEmail() {
+      const value = email.value.trim();
+      const domain = "@unai.edu";
+
+      if (value === "") {
+        showError(email, "err-email", "Email is required.");
+        return false;
+      }
+      if (!value.endsWith(domain)) {
+        showError(email, "err-email", "Email must use the @unai.edu domain.");
+        return false;
+      }
+
+      const localPart = value.slice(0, value.length - domain.length);
+      if (localPart === "") {
+        showError(email, "err-email", "Enter your email name before @unai.edu.");
+        return false;
+      }
+      for (let i = 0; i < localPart.length; i++) {
+        const c = localPart[i];
+        const isLetter = (c >= "a" && c <= "z") || (c >= "A" && c <= "Z");
+        const isNumber = c >= "0" && c <= "9";
+        if (!isLetter && !isNumber && c !== ".") {
+          showError(email, "err-email", "Before @unai.edu, use only letters, numbers, and periods.");
+          return false;
+        }
+      }
+
+      clearError(email, "err-email");
+      return true;
+    }
+
+    function checkPassword() {
+      const value = password.value;
+      let hasUpper = false;
+      let hasLower = false;
+      let hasNumber = false;
+      let hasOther = false;
+
+      if (value === "") {
+        showError(password, "err-password", "Password is required.");
+        return false;
+      }
+      if (value.length < 8) {
+        showError(password, "err-password", "Password must be at least 8 characters.");
+        return false;
+      }
+      if (value.length > 16) {
+        showError(password, "err-password", "Password must be at most 16 characters.");
+        return false;
+      }
+
+      for (let i = 0; i < value.length; i++) {
+        const c = value[i];
+        if (c >= "A" && c <= "Z") {
+          hasUpper = true;
+        } else if (c >= "a" && c <= "z") {
+          hasLower = true;
+        } else if (c >= "0" && c <= "9") {
+          hasNumber = true;
+        } else {
+          hasOther = true;
+        }
+      }
+
+      if (!hasUpper) {
+        showError(password, "err-password", "Password needs at least one uppercase letter.");
+        return false;
+      }
+      if (!hasLower) {
+        showError(password, "err-password", "Password needs at least one lowercase letter.");
+        return false;
+      }
+      if (!hasNumber) {
+        showError(password, "err-password", "Password needs at least one number.");
+        return false;
+      }
+      if (hasOther) {
+        showError(password, "err-password", "Password must not contain symbols or spaces.");
+        return false;
+      }
+
+      clearError(password, "err-password");
+      return true;
+    }
+
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
+
+      const firstOk = checkName(firstName, "err-firstName", "First name");
+      const lastOk = checkName(lastName, "err-lastName", "Last name");
+      const nimOk = checkNumber(nim, "err-nim", "NIM", 7);
+      const phoneOk = checkNumber(phone, "err-phone", "Phone number", 15);
+      const emailOk = checkEmail();
+      const passwordOk = checkPassword();
+
+      if (firstOk && lastOk && nimOk && phoneOk && emailOk && passwordOk) {
+        alert("Registration Successful");
+        form.reset();
+      }
+    });
+  </script>
+</body>
+</html>

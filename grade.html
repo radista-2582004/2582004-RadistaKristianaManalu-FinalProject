@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Grade System | Radista Kristiana Manalu</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            blush: '#F9A8B0',
+            dusty: '#E27F89',
+            raspberry: '#E85C7A',
+            plum: '#9F2D4D',
+            plumdark: '#7C2039',
+            petal: '#FFF5F6',
+            mist: '#FDE8EB'
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-petal text-gray-800">
+
+  <div class="sticky top-0 z-50 shadow">
+
+    <header class="bg-plum px-4 py-4 text-white md:py-5">
+      <div class="mx-auto flex max-w-6xl items-center justify-between gap-3">
+        <h1 class="flex-1 text-left text-lg font-bold sm:text-2xl md:text-center md:text-4xl">WELCOME TO MY WEBSITE</h1>
+        <button id="menu-btn" type="button"
+                class="rounded border-2 border-white px-3 py-1 font-semibold text-white md:hidden"
+                aria-controls="menu" aria-expanded="false">
+          Menu
+        </button>
+      </div>
+    </header>
+
+    <div class="flex h-2" aria-hidden="true"><div class="flex-1 bg-blush"></div><div class="flex-1 bg-dusty"></div><div class="flex-1 bg-raspberry"></div></div>
+
+    <nav class="bg-petal" aria-label="Main navigation">
+      <div id="menu" class="hidden flex-col items-center gap-2 p-4 md:flex md:flex-row md:flex-wrap md:justify-center md:gap-x-2 md:py-3">
+        <a href="index.html" class="hover:text-raspberry">Beranda</a> <span class="hidden md:inline">|</span>
+        <a href="AboutMe.html" class="hover:text-raspberry">AboutMe</a> <span class="hidden md:inline">|</span>
+        <a href="portfolio.html" class="hover:text-raspberry">Portfolio</a> <span class="hidden md:inline">|</span>
+        <a href="grade.html" class="font-bold text-plum" aria-current="page">Grade System</a> <span class="hidden md:inline">|</span>
+        <a href="registration.html" class="hover:text-raspberry">Registration</a>
+      </div>
+    </nav>
+
+  </div>
+
+  <main class="mx-auto max-w-6xl px-4 py-10">
+    <h2 class="text-3xl font-bold">Student Grade Management System</h2>
+    <p class="mt-2">Masukkan data mahasiswa dan tiga nilai tugas (0 sampai 100).</p>
+
+    <div class="mt-6 grid gap-8 md:grid-cols-2">
+      <form id="grade-form" novalidate class="space-y-4 rounded-lg bg-white p-5 shadow">
+        <div>
+          <label for="student-name" class="font-semibold">Student Name</label>
+          <input id="student-name" name="student-name" type="text" placeholder="Nama mahasiswa" class="mt-1 w-full rounded border border-gray-400 px-3 py-2 focus:border-raspberry focus:outline-none focus:ring-2 focus:ring-blush">
+        </div>
+        <div>
+          <label for="student-nim" class="font-semibold">Student ID (NIM)</label>
+          <input id="student-nim" name="student-nim" type="text" placeholder="Contoh: 2582001" class="mt-1 w-full rounded border border-gray-400 px-3 py-2 focus:border-raspberry focus:outline-none focus:ring-2 focus:ring-blush">
+        </div>
+        <div>
+          <label for="score1" class="font-semibold">Assignment 1 Score</label>
+          <input id="score1" name="score1" type="number" min="0" max="100" step="any" placeholder="0 - 100" class="mt-1 w-full rounded border border-gray-400 px-3 py-2 focus:border-raspberry focus:outline-none focus:ring-2 focus:ring-blush">
+        </div>
+        <div>
+          <label for="score2" class="font-semibold">Assignment 2 Score</label>
+          <input id="score2" name="score2" type="number" min="0" max="100" step="any" placeholder="0 - 100" class="mt-1 w-full rounded border border-gray-400 px-3 py-2 focus:border-raspberry focus:outline-none focus:ring-2 focus:ring-blush">
+        </div>
+        <div>
+          <label for="score3" class="font-semibold">Assignment 3 Score</label>
+          <input id="score3" name="score3" type="number" min="0" max="100" step="any" placeholder="0 - 100" class="mt-1 w-full rounded border border-gray-400 px-3 py-2 focus:border-raspberry focus:outline-none focus:ring-2 focus:ring-blush">
+        </div>
+        <div class="flex flex-wrap gap-3">
+          <button type="submit" class="rounded-lg bg-plum px-5 py-2 font-semibold text-white hover:bg-plumdark focus:outline-none focus:ring-2 focus:ring-blush">Calculate Grade</button>
+          <button type="button" id="reset-btn" class="rounded-lg border-2 border-plum px-5 py-2 font-semibold text-plum hover:bg-plum hover:text-white focus:outline-none focus:ring-2 focus:ring-blush">Reset</button>
+        </div>
+        <p id="message" role="status" aria-live="polite" class="hidden"></p>
+      </form>
+
+      <div>
+        <section id="result" class="hidden rounded-lg border border-green-300 bg-green-50 p-5">
+          <h3 class="text-2xl font-bold text-green-900">Student Grade Report</h3>
+          <p class="mt-2"><span class="font-semibold">Student Name:</span> <span id="out-name"></span></p>
+          <p><span class="font-semibold">NIM:</span> <span id="out-nim"></span></p>
+          <div class="mt-4 grid grid-cols-3 gap-2 text-center">
+            <div><p class="text-sm text-gray-600">Average Score</p><p id="out-average" class="text-2xl font-bold text-green-900"></p></div>
+            <div><p class="text-sm text-gray-600">Letter Grade</p><p id="out-letter" class="text-2xl font-bold text-green-900"></p></div>
+            <div><p class="text-sm text-gray-600">Grade Point</p><p id="out-point" class="text-2xl font-bold text-green-900"></p></div>
+          </div>
+        </section>
+
+        <section class="mt-6 rounded-lg bg-white p-5 shadow">
+          <h3 class="text-xl font-bold">Calculation History</h3>
+          <ul id="history" class="mt-3 space-y-2">
+            <li id="history-empty" class="text-gray-600">Belum ada perhitungan.</li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="bg-plum p-4 text-center text-white">
+    <p>&copy; 2026 Radista Kristiana Manalu</p>
+  </footer>
+
+  <script>
+    const menuButton = document.getElementById("menu-btn");
+    const menu = document.getElementById("menu");
+
+    if (menuButton && menu) {
+      menuButton.addEventListener("click", function () {
+        const isHidden = menu.classList.toggle("hidden");
+        menu.classList.toggle("flex", !isHidden);   // <-- baris perbaikan: bikin menu tersusun ke bawah di HP
+        menuButton.setAttribute("aria-expanded", String(!isHidden));
+      });
+    }
+  </script>
+
+  <script>
+    const form = document.getElementById("grade-form");
+    const resetBtn = document.getElementById("reset-btn");
+    const message = document.getElementById("message");
+    const resultBox = document.getElementById("result");
+    const historyList = document.getElementById("history");
+    const inputs = {
+      name: document.getElementById("student-name"),
+      nim: document.getElementById("student-nim"),
+      scores: [
+        document.getElementById("score1"),
+        document.getElementById("score2"),
+        document.getElementById("score3")
+      ]
+    };
+
+    let historyCount = 0;
+
+    function convertGrade(score) {
+      if (score >= 96) return { letter: "A", point: 4.0 };
+      if (score >= 90) return { letter: "A-", point: 3.67 };
+      if (score >= 86) return { letter: "B+", point: 3.33 };
+      if (score >= 80) return { letter: "B", point: 3.0 };
+      if (score >= 76) return { letter: "B-", point: 2.67 };
+      if (score >= 70) return { letter: "C+", point: 2.33 };
+      if (score >= 65) return { letter: "C", point: 2.0 };
+      if (score >= 60) return { letter: "C-", point: 1.67 };
+      if (score >= 55) return { letter: "D+", point: 1.33 };
+      if (score >= 50) return { letter: "D", point: 1.0 };
+      return { letter: "F", point: 0.0 };
+    }
+
+    function showMessage(text, isSuccess) {
+      message.textContent = text;
+      message.className =
+        "rounded p-3 font-semibold " +
+        (isSuccess ? "bg-green-100 text-green-800" : "bg-red-100 text-red-800");
+    }
+
+    function markField(input, isInvalid) {
+      input.classList.toggle("border-red-500", isInvalid);
+      input.classList.toggle("border-gray-400", !isInvalid);
+    }
+
+    function addHistory(name, nim, average, grade) {
+      if (historyCount === 0) {
+        document.getElementById("history-empty").remove();
+      }
+      historyCount++;
+
+      const item = document.createElement("li");
+      item.className = "rounded border border-gray-200 p-3";
+      const time = new Date().toLocaleTimeString("id-ID");
+      item.textContent =
+        historyCount + ". " + name + " (" + nim + ") - Average " + average.toFixed(2) +
+        ", Grade " + grade.letter + ", Point " + grade.point.toFixed(2) + " [" + time + "]";
+      historyList.prepend(item);
+    }
+
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
+
+      const name = inputs.name.value.trim();
+      const nim = inputs.nim.value.trim();
+      let valid = true;
+
+      markField(inputs.name, name === "");
+      markField(inputs.nim, nim === "");
+      if (name === "" || nim === "") valid = false;
+
+      const scores = [];
+      inputs.scores.forEach(function (input) {
+        const raw = input.value.trim();
+        const value = Number(raw);
+        const bad = raw === "" || isNaN(value) || value < 0 || value > 100;
+        markField(input, bad);
+        if (bad) valid = false;
+        scores.push(value);
+      });
+
+      if (!valid) {
+        resultBox.classList.add("hidden");
+        showMessage("Calculation failed. Fill in every field, and enter scores between 0 and 100.", false);
+        return;
+      }
+
+      const average = (scores[0] + scores[1] + scores[2]) / 3;
+      const grade = convertGrade(Math.round(average)); // dibulatkan dulu sebelum konversi
+
+      document.getElementById("out-name").textContent = name;
+      document.getElementById("out-nim").textContent = nim;
+      document.getElementById("out-average").textContent = average.toFixed(2);
+      document.getElementById("out-letter").textContent = grade.letter;
+      document.getElementById("out-point").textContent = grade.point.toFixed(2);
+      resultBox.classList.remove("hidden");
+
+      addHistory(name, nim, average, grade);
+      showMessage("Calculation successful.", true);
+    });
+
+    resetBtn.addEventListener("click", function () {
+      form.reset();
+      resultBox.classList.add("hidden");
+      message.className = "hidden";
+      message.textContent = "";
+      markField(inputs.name, false);
+      markField(inputs.nim, false);
+      inputs.scores.forEach(function (input) {
+        markField(input, false);
+      });
+    });
+  </script>
+</body>
+</html>

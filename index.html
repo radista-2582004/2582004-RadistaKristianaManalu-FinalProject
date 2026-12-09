@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WELCOME TO MY WEBSITE</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            blush: '#F9A8B0',
+            dusty: '#E27F89',
+            raspberry: '#E85C7A',
+            plum: '#9F2D4D',
+            plumdark: '#7C2039',
+            petal: '#FFF5F6',
+            mist: '#FDE8EB'
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-petal text-gray-800">
+
+  <div class="sticky top-0 z-50 shadow">
+
+    <header class="bg-plum px-4 py-4 text-white md:py-5">
+      <div class="mx-auto flex max-w-6xl items-center justify-between gap-3">
+        <h1 class="flex-1 text-left text-lg font-bold sm:text-2xl md:text-center md:text-4xl">WELCOME TO MY WEBSITE</h1>
+        <button id="menu-btn" type="button"
+                class="rounded border-2 border-white px-3 py-1 font-semibold text-white md:hidden"
+                aria-controls="menu" aria-expanded="false">
+          Menu
+        </button>
+      </div>
+    </header>
+
+    <div class="flex h-2" aria-hidden="true"><div class="flex-1 bg-blush"></div><div class="flex-1 bg-dusty"></div><div class="flex-1 bg-raspberry"></div></div>
+
+    <nav class="bg-petal" aria-label="Main navigation">
+      <div id="menu" class="hidden flex-col items-center gap-2 p-4 md:flex md:flex-row md:flex-wrap md:justify-center md:gap-x-2 md:py-3">
+        <a href="index.html" class="font-bold text-plum" aria-current="page">Beranda</a> <span class="hidden md:inline">|</span>
+        <a href="AboutMe.html" class="hover:text-raspberry">AboutMe</a> <span class="hidden md:inline">|</span>
+        <a href="portfolio.html" class="hover:text-raspberry">Portfolio</a> <span class="hidden md:inline">|</span>
+        <a href="grade.html" class="hover:text-raspberry">Grade System</a> <span class="hidden md:inline">|</span>
+        <a href="registration.html" class="hover:text-raspberry">Registration</a>
+      </div>
+    </nav>
+
+  </div>
+
+  <main class="mx-auto max-w-6xl px-4">
+
+    <section class="grid gap-8 py-10 md:grid-cols-2 md:items-center">
+
+      <div>
+        <h2 class="text-3xl font-bold md:text-5xl">Radista Kristiana Manalu</h2>
+
+        <p class="mt-2 font-semibold text-plum">Information Systems Student</p>
+
+        <p class="mt-4">Welcome to My Personal Website.</p>
+
+        <p class="mt-4">
+          Hello, Nama Saya Radista Kristiana Manalu.
+          Saya mahasiswa UNAI angkatan 2025.
+          Saya berada di Fakultas Teknologi Informasi.
+          Saya mengambil jurusan Sistem Informasi.
+        </p>
+
+        <p class="mt-4">
+          Setelah lulus dari FTI, saya berharap bisa bekerja di bidang yang sesuai
+          dengan minat saya dan terus berkembang lewat pengalaman nyata.
+        </p>
+
+        <div class="mt-6 flex flex-wrap gap-3">
+          <a href="portfolio.html"
+             class="rounded-lg bg-plum px-5 py-2 font-semibold text-white hover:bg-plumdark">
+            Lihat Portfolio
+          </a>
+          <a href="AboutMe.html"
+             class="rounded-lg border-2 border-plum px-5 py-2 font-semibold text-plum hover:bg-plum hover:text-white">
+            Tentang Saya
+          </a>
+        </div>
+
+      </div>
+
+      <img class="mx-auto w-48 rounded-2xl object-cover shadow-lg ring-4 ring-blush sm:w-56 md:w-72 md:ring-8"
+           src="assets/images/Radistakm.jpeg"
+           alt="Foto Radista Kristiana Manalu">
+
+    </section>
+
+    <section class="pb-10">
+      <h2 class="text-2xl font-bold">Skill dan Minat</h2>
+
+      <div class="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div class="rounded-lg border-t-4 border-dusty bg-white p-4 shadow">
+          <h3 class="font-bold">Pemrograman WEB1</h3>
+          <p>HTML, CSS, JavaScript, dan Tailwind CSS.</p>
+        </div>
+        <div class="rounded-lg border-t-4 border-dusty bg-white p-4 shadow">
+          <h3 class="font-bold">Pemrograman Java</h3>
+          <p>Pemrograman berorientasi objek.</p>
+        </div>
+        <div class="rounded-lg border-t-4 border-dusty bg-white p-4 shadow">
+          <h3 class="font-bold">Struktur Data</h3>
+          <p>Linked list, queue, dan tree dengan C++.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="bg-plum p-4 text-center text-white">
+    <p>&copy; 2026 Radista Kristiana Manalu</p>
+  </footer>
+
+  <script>
+    const menuButton = document.getElementById("menu-btn");
+    const menu = document.getElementById("menu");
+
+    if (menuButton && menu) {
+      menuButton.addEventListener("click", function () {
+        const isHidden = menu.classList.toggle("hidden");
+        menu.classList.toggle("flex", !isHidden);   // <-- baris perbaikan: bikin menu tersusun ke bawah di HP
+        menuButton.setAttribute("aria-expanded", String(!isHidden));
+      });
+    }
+  </script>
+
+</body>
+</html>
